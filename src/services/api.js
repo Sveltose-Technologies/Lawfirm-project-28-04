@@ -1,9 +1,14 @@
-//Services
 import axios from "axios";
 
-const API = axios.create({
-  baseURL: "https://nrislaw.rxchartsquare.com",
+const BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(
+  /\/+$/,
+  "",
+);
 
+console.log("DEBUG - Axios Base URL:", BASE_URL);
+
+const API = axios.create({
+  baseURL: BASE_URL,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
@@ -44,7 +49,6 @@ API.interceptors.request.use(
 API.interceptors.response.use(
   (response) => response,
   (error) => {
-
     if (error.response && error.response.status === 401) {
       console.error("Token invalid or expired");
     }

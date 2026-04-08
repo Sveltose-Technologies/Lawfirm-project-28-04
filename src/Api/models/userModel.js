@@ -1,7 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../configer/dbconfig");
 const sendEmail = require("../services/email");
-const e = require("express");
+const express = require("express");
 
 const User = sequelize.define(
     "users",

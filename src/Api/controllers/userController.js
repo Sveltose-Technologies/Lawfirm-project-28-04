@@ -4,9 +4,9 @@ const jwt = require("jsonwebtoken");
 const sendEmail = require("../services/email");
 
 
-exports.generateToken = (id) => {
-return jwt.sign({id}, process.env.JWT_SECRET, { expiresIn: "1h" });
-}
+const generateToken = (id) => {
+  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1h" });
+};
 
 exports.signUpuser = async (req, res) => {
    
@@ -33,14 +33,17 @@ exports.signUpuser = async (req, res) => {
             countryId,
             cityId
         });
-        res.status(201).json({ message: "User created successfully",   
-             fullName: user.fullName,
-             email: user.email,
-             phoneNo: user.phoneNo,
-            roleId: user.roleId,
-            countryId: user.countryId,
-            cityId: user.cityId,
-            token: generateToken(user.id) });
+     res.status(201).json({ 
+  message: "User created successfully",
+  id: user.id,   // ✅ ADD THIS
+  fullName: user.fullName,
+  email: user.email,
+  phoneNo: user.phoneNo,
+  roleId: user.roleId,
+  countryId: user.countryId,
+  cityId: user.cityId,
+  token: generateToken(user.id)
+});
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

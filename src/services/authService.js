@@ -1,9 +1,11 @@
 import API from "./api";
 
-// export const IMG_URL = "https://api.blustor.net";
+export const IMG_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(
+  /\/+$/,
+  "",
+);
 
-export const IMG_URL = "https://nrislaw.rxchartsquare.com";
-
+console.log("DEBUG - IMG_URL initialized:", IMG_URL);
 // ================= HELPER FUNCTIONS =================
 
 const formatError = (error) => {
@@ -965,7 +967,7 @@ export const getAllCareers = async () => {
   try {
     const response = await API.get("/career/get-all");
     // API returns { count, jobs: [...] } or similar structure
-     console.log("✅ Countries fetched successfully:", response.data);
+    console.log("✅ Countries fetched successfully:", response.data);
     const data =
       response.data?.jobs || response.data?.data || response.data || [];
     return { success: true, data: Array.isArray(data) ? data : [] };
@@ -983,12 +985,15 @@ export const createCareer = async (payload) => {
     console.log("🚀 [AuthService] Sending CREATE Career (JSON):", payload);
 
     // FIX: Removed 'multipart/form-data' headers because we are sending JSON object
-    const res = await API.post("/career/create", payload); 
-    
+    const res = await API.post("/career/create", payload);
+
     console.log("✅ [AuthService] Career Created Success:", res.data);
     return { success: true, data: res.data };
   } catch (error) {
-    console.error("❌ [AuthService] CREATE Career Error:", error.response?.data || error.message);
+    console.error(
+      "❌ [AuthService] CREATE Career Error:",
+      error.response?.data || error.message,
+    );
     const msg = error.response?.data?.message || "Internal Server Error";
     return { success: false, message: msg };
   }
@@ -996,15 +1001,21 @@ export const createCareer = async (payload) => {
 
 export const updateCareer = async (id, payload) => {
   try {
-    console.log(`🚀 [AuthService] Sending UPDATE Career ID: ${id} (JSON):`, payload);
+    console.log(
+      `🚀 [AuthService] Sending UPDATE Career ID: ${id} (JSON):`,
+      payload,
+    );
 
     // FIX: Removed 'multipart/form-data' headers
-    const res = await API.put(`/career/update/${id}`, payload); 
+    const res = await API.put(`/career/update/${id}`, payload);
 
     console.log("✅ [AuthService] Career Updated Success:", res.data);
     return { success: true, data: res.data };
   } catch (error) {
-    console.error("❌ [AuthService] UPDATE Career Error:", error.response?.data || error.message);
+    console.error(
+      "❌ [AuthService] UPDATE Career Error:",
+      error.response?.data || error.message,
+    );
     return {
       success: false,
       message: error.response?.data?.message || "Update failed",
@@ -1902,10 +1913,9 @@ export const adminClientMessage = async (data) => {
 };
 export const getAllAdminClientConversations = async () => {
   console.log("🚀 [Admin-Client] Fetching All...");
-  const res = await API.get("/client-conversation/get-all",{
-     headers: { "Content-Type": "multipart/form-data" }
-  }
-  );
+  const res = await API.get("/client-conversation/get-all", {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 
   console.log("✅ [Admin-Client] All Data:", res.data);
   return res.data;
@@ -2222,7 +2232,7 @@ export const getCareerById = async (id) => {
   try {
     console.log(`🚀 [Career] Fetching Career ID: ${id}...`);
     // Dhyaan dein: URL wahi hona chahiye jo aapke Backend API mein hai
-    const response = await API.get(`/career/get-by-id/${id}`); 
+    const response = await API.get(`/career/get-by-id/${id}`);
     console.log("✅ [Career] Career Fetched:", response.data);
     return response.data;
   } catch (error) {
@@ -2608,8 +2618,6 @@ export const getUserById = async (id) => {
   }
 };
 
-
-
 // --- PERMISSION API ---
 
 export const createPermission = async (permissionData) => {
@@ -2670,8 +2678,7 @@ export const getPermissionById = async (id) => {
     console.error("❌ Get Permission By ID Error:", err);
     throw err;
   }
-}; 
-
+};
 
 // --- ROLE-PERMISSION API ---
 

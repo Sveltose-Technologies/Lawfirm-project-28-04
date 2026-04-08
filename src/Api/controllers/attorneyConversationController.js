@@ -4,7 +4,7 @@ exports.createAttorneyConversation = async (req, res) => {
   try {
     const { adminId, attorneyId, senderType, message } = req.body;
 
-    if (!adminId || !attorneyId || !senderType || !message) {
+    if (!adminId || !attorneyId || !senderType ) {
       return res.status(400).json({
         status: false,
         message: "All fields are required",

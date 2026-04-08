@@ -27,7 +27,7 @@ const AttorneyConversation = sequelize.define(
 
     message: {
       type: DataTypes.TEXT,
-      allowNull: false,
+      allowNull: true,
     },
 
       image: {

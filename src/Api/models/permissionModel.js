@@ -12,8 +12,9 @@ const Permission = sequelize.define(
 
     name: {
       type: DataTypes.STRING,
-      allowNull: false, // user_view, user_add
+      allowNull: false, 
     },
+    
   },
   {
     tableName: "permission",

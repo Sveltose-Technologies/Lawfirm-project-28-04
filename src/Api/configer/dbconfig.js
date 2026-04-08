@@ -1,5 +1,8 @@
 const { Sequelize } = require('sequelize');
-require('dotenv').config();
+const path = require('path');
+
+// Load .env
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -11,14 +14,15 @@ const sequelize = new Sequelize(
     logging: false,
     timezone: "+05:30",
     define: {
-      freezeTableName: true, 
+      freezeTableName: true,
     },
   }
-); 
+);
 
+// Test connection
 sequelize.authenticate()
   .then(() => {
-    console.log('Connected to MySQL database'.bgGreen);
+    console.log('Connected to MySQL database');
   })
   .catch(err => {
     console.error('Database connection failed:', err);

@@ -15,11 +15,12 @@ exports.verifyToken = async (req, res, next) => {
       include: { model: Role, include: Permission },
     });
 
-    req.user = {
-      id: user.id,
-      role: user.role.name,
-      permissions: user.role.permissions.map(p => p.name),
-    };
+  req.user = {
+  id: user.id,
+  roleId: user.role.id, // ✅ ADD THIS
+  role: user.role.roleName,
+  permissions: user.role.permissions.map(p => p.name),
+};
 
     next();
 

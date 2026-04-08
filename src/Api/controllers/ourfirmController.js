@@ -114,26 +114,34 @@ exports.updateOurFirm = async (req, res) => {
       });
     }
 
-    const updatedData = {
-      adminId: req.body.adminId || record.adminId,
-      bannerImage:
-        req.files?.bannerImage?.[0]?.filename || null,
+  const updatedData = {
+  adminId: req.body.adminId || record.adminId,
 
-      innovationContent:
-        req.body.innovationContent || record.innovationContent,
-      innovationImage:
-        req.files?.innovationImage?.[0]?.filename || null,
+  bannerImage: req.files?.bannerImage
+    ? `/uploads/${req.files.bannerImage[0].filename}`
+    : record.bannerImage, // ✅ old image keep
 
-      peopleContent:
-        req.body.peopleContent || record.peopleContent,
-      peopleImage:
-        req.files?.peopleImage?.[0]?.filename || null,
+  innovationContent:
+    req.body.innovationContent || record.innovationContent,
 
-      historyContent:
-        req.body.historyContent || record.historyContent,
-      historyImage:
-        req.files?.historyImage?.[0]?.filename || null,
-    };
+  innovationImage: req.files?.innovationImage
+    ? `/uploads/${req.files.innovationImage[0].filename}`
+    : record.innovationImage,
+
+  peopleContent:
+    req.body.peopleContent || record.peopleContent,
+
+  peopleImage: req.files?.peopleImage
+    ? `/uploads/${req.files.peopleImage[0].filename}`
+    : record.peopleImage,
+
+  historyContent:
+    req.body.historyContent || record.historyContent,
+
+  historyImage: req.files?.historyImage
+    ? `/uploads/${req.files.historyImage[0].filename}`
+    : record.historyImage,
+};
 
     await record.update(updatedData);
 

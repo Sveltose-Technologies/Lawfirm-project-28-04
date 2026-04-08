@@ -7,9 +7,7 @@ const upload = require("../middleware/upload");
 const { createNews, getAllNews, getNewsById, updateNews, deleteNews } = require("../controllers/newsController");
 
 const router = express.Router();
-/**
- * CREATE
- */
+
 router.post(
   "/create",
   upload.fields([
@@ -19,15 +17,11 @@ router.post(
   createNews
 );
 
-/**
- * READ
- */
+
 router.get("/getall", getAllNews);
 router.get("/get-by-id/:id", getNewsById);
 
-/**
- * UPDATE
- */
+
 router.put(
   "/update/:id",
   upload.fields([
@@ -37,9 +31,7 @@ router.put(
   updateNews
 );
 
-/**
- * DELETE
- */
+
 router.delete("/delete/:id", deleteNews);
 
 module.exports = router;
