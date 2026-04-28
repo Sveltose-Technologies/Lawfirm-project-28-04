@@ -21,7 +21,11 @@ const navigation = [
     href: "/admin-panel/user-role",
     icon: "bi bi-person-circle",
   },
-  { title: "Roles", href: "/admin-panel/roles", icon: "bi bi-ui-checks" },
+{
+ title: "Users",
+    href: "/admin-panel/role-users",
+    icon: "bi bi-person-circle",
+  },
   {
     title: "Role Permission",
     href: "/admin-panel/role-permission",

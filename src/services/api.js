@@ -1,9 +1,8 @@
 import axios from "axios";
 
-const BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(
-  /\/+$/,
-  "",
-);
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
+  ? process.env.NEXT_PUBLIC_API_BASE_URL.replace(/\/+$/, "")
+  : "";
 
 console.log("DEBUG - Axios Base URL:", BASE_URL);
 

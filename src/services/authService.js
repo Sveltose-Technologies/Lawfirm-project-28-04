@@ -1,11 +1,12 @@
 import API from "./api";
 
-export const IMG_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(
-  /\/+$/,
-  "",
-);
+// 1. Define the variable from the environment first
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
-console.log("DEBUG - IMG_URL initialized:", IMG_URL);
+// 2. Now you can use it to create IMG_URL
+export const IMG_URL = BASE_URL.replace(/\/+$/, "");
+console.log("IMG", IMG_URL);
+
 // ================= HELPER FUNCTIONS =================
 
 const formatError = (error) => {
